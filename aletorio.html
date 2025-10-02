@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 50px;
+            background-color: #f0f4f8;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        #display {
+            width: 200px;
+            height: 50px;
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 20px;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            background-color: #fff;
+        }
+
+        .botones {
+            display: grid;
+            grid-template-columns: repeat(5, 60px);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .botones button {
+            height: 60px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .botones button:hover {
+            background-color: #45a049;
+        }
+
+        #generar {
+            width: 320px;
+            height: 50px;
+            font-size: 20px;
+            border: none;
+            border-radius: 10px;
+            background-color: #2196F3;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #generar:hover {
+            background-color: #1976D2;
+        }
+    </style>
+</head>
+
+<body>
+    <h1> este es un juego de| adivir un numero que es aletorio </h1>
+   <div>
+   <input type="text" id="display" disabled>
+   </div>
+    <div class="botones">
+        <button onclick="agregar('1')">1</button>
+        <button onclick="agregar('2')">2</button>
+        <button onclick="agregar('3')">3</button>
+        <button onclick="agregar('4')">4</button>
+        <button onclick="agregar('5')">5</button>
+        <button onclick="agregar('6')">6</button>
+        <button onclick="agregar('7')">7</button>
+        <button onclick="agregar('8')">8</button>
+        <button onclick="agregar('9')">9</button>
+        <button onclick="agregar('10')">10</button>
+    </div>
+   
+
+    <button id="generar" onclick="generarNumero()">Generar Número Aleatorio</button>
+    
+</body>
+<script>
+
+    let numeroUsuario = null; // guardamos un solo número elegido
+    const display = document.getElementById('display');
+   console.log(display);
+   
+    function generarNumero() {
+        let numeroAleatorio = Math.floor(Math.random() * 10) + 1; // 1 a 10
+        alert("Número aleatorio generado: " + numeroAleatorio);
+        console.log("Número aleatorio generado: " + numeroAleatorio);
+        console.log("Número elegido por el usuario: " + numeroUsuario);
+    if(numeroUsuario === null) {
+        alert("Primero elegí un número");
+        return;
+    }
+
+    if(numeroUsuario == numeroAleatorio) {
+        alert("¡Adivinaste!");
+    } else {
+        alert("No acertaste, intentá otra vez.");
+    }
+}
+    function agregar(numero){
+       numeroUsuario = parseInt(numero);  // lo guardamos como número, no string
+    display.value = numeroUsuario;
+    }
+</script>
+</html>
